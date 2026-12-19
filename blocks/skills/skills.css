@@ -1,0 +1,113 @@
+.skills {
+  display: grid;
+  gap: 32px;
+}
+
+.skills ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.skills .skills-group-title {
+  margin: 0 0 16px;
+  font-size: var(--heading-font-size-xs);
+}
+
+/* bars */
+.skills.bars .skills-group > ul {
+  display: grid;
+  gap: 18px;
+}
+
+.skills .skills-bar-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 6px;
+  font-size: var(--body-font-size-s);
+  font-weight: 500;
+}
+
+.skills .skills-bar-level {
+  color: var(--dark-color);
+  font-size: var(--body-font-size-xs);
+  font-weight: 400;
+}
+
+.skills .skills-bar-track {
+  height: 8px;
+  border-radius: 4px;
+  background-color: var(--border-color);
+  overflow: hidden;
+}
+
+.skills .skills-bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent-gradient);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skills.is-visible .skills-bar-fill {
+  transform: scaleX(var(--level));
+}
+
+/* stagger the bars as they grow */
+.skills .skills-bar:nth-child(2) .skills-bar-fill { transition-delay: 0.08s; }
+.skills .skills-bar:nth-child(3) .skills-bar-fill { transition-delay: 0.16s; }
+.skills .skills-bar:nth-child(4) .skills-bar-fill { transition-delay: 0.24s; }
+.skills .skills-bar:nth-child(n + 5) .skills-bar-fill { transition-delay: 0.32s; }
+
+/* tags */
+.skills.tags .skills-group > ul {
+  display: grid;
+  gap: 24px;
+}
+
+.skills .skills-tag-title {
+  margin: 0 0 10px;
+  font-size: var(--body-font-size-s);
+  font-weight: 600;
+}
+
+.skills .skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skills .skills-tags li {
+  padding: 4px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background-color: var(--light-color);
+  font-size: var(--body-font-size-xs);
+  line-height: 1.6;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.skills .skills-tags li:hover {
+  border-color: var(--link-color);
+  color: var(--link-color);
+}
+
+@media (width >= 900px) {
+  .skills {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px 56px;
+  }
+
+  .skills.tags .skills-group > ul {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills .skills-bar-fill {
+    transition: none;
+  }
+}
