@@ -3,8 +3,21 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
+  grid-template-columns: 1fr;
   gap: 24px;
+}
+
+/* fixed steps (1 → 2 → 4) so four cards never leave one orphaned on a row */
+@media (width >= 600px) {
+  .cards > ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 1200px) {
+  .cards > ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 .cards > ul > li {
