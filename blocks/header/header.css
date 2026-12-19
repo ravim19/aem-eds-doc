@@ -145,6 +145,11 @@ header .nav-brand {
   white-space: nowrap;
 }
 
+/* nav doc without a brand: don't let the empty slot add a gap before the links */
+header .nav-brand:empty {
+  display: none;
+}
+
 header nav .nav-brand img {
   width: 128px;
   height: auto;
