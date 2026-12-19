@@ -1,3 +1,7 @@
+.timeline {
+  margin-top: 32px;
+}
+
 .timeline > ol {
   --timeline-line: #dadada;
   --timeline-dot: var(--link-color);

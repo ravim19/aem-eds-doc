@@ -139,8 +139,15 @@ body {
   border-radius: 4px;
 }
 
+/* main stretches so the footer sits at the bottom of the window on short pages */
 body.appear {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+body.appear > main {
+  flex: 1 0 auto;
 }
 
 header {
