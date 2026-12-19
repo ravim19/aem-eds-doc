@@ -1,5 +1,6 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
+import { createThemeToggle } from '../../scripts/theme.js';
 
 // media query match that indicates mobile/tablet width
 const isDesktop = window.matchMedia('(min-width: 900px)');
@@ -139,6 +140,15 @@ export default async function decorate(block) {
       });
     });
   }
+
+  // theme toggle lives in the tools section, created if the nav doc has none
+  let navTools = nav.querySelector('.nav-tools');
+  if (!navTools) {
+    navTools = document.createElement('div');
+    navTools.className = 'section nav-tools';
+    nav.append(navTools);
+  }
+  navTools.append(createThemeToggle());
 
   // hamburger for mobile
   const hamburger = document.createElement('div');

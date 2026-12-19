@@ -11,13 +11,38 @@
  */
 
 :root {
+  /*
+   * theme: one token per role, each resolving to its light or dark value via
+   * light-dark(). The active scheme comes from the OS, or from the header
+   * toggle (data-theme on <html>), and can be flipped per section.
+   */
+  color-scheme: light dark;
+
+  /* brand palette (scheme-independent) */
+  --brand-navy: #0b1f3a;
+  --brand-teal: #0f766e;
+  --brand-teal-bright: #2dd4bf;
+  --brand-coral: #f97362;
+  --brand-gradient: linear-gradient(135deg, #0b1f3a 0%, #134e6f 55%, #0f766e 100%);
+  --accent-gradient: linear-gradient(
+    90deg,
+    light-dark(#0b1f3a, #134e6f),
+    light-dark(#0f766e, #2dd4bf)
+  );
+
   /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  --background-color: light-dark(#fff, #0b1220);
+  --light-color: light-dark(#f3f6fa, #121c2e);
+  --dark-color: light-dark(#4a5a70, #a3b1c6);
+  --text-color: light-dark(#10213a, #e6edf6);
+  --link-color: light-dark(#0f766e, #2dd4bf);
+  --link-hover-color: light-dark(#115e59, #5eead4);
+  --border-color: light-dark(#d7dee8, #23324a);
+  --accent-color: var(--brand-coral);
+  --button-color: light-dark(#0b1f3a, #2dd4bf);
+  --button-text-color: light-dark(#fff, #0b1220);
+  --button-hover-color: light-dark(#134e6f, #5eead4);
+  --focus-ring: 0 0 0 3px light-dark(rgb(15 118 110 / 35%), rgb(45 212 191 / 45%));
 
   /* fonts */
   --body-font-family: roboto, roboto-fallback, sans-serif;
@@ -38,6 +63,28 @@
 
   /* nav height */
   --nav-height: 64px;
+}
+
+/* explicit choice from the header theme toggle */
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+/* browsers without light-dark(): light theme only */
+@supports not (color: light-dark(#fff, #000)) {
+  :root {
+    --background-color: #fff;
+    --light-color: #f3f6fa;
+    --dark-color: #4a5a70;
+    --text-color: #10213a;
+    --link-color: #0f766e;
+    --link-hover-color: #115e59;
+    --border-color: #d7dee8;
+    --button-color: #0b1f3a;
+    --button-text-color: #fff;
+    --button-hover-color: #134e6f;
+    --focus-ring: 0 0 0 3px rgb(15 118 110 / 35%);
+    --accent-gradient: linear-gradient(90deg, #0b1f3a, #0f766e);
+  }
 }
 
 /* fallback fonts */
@@ -78,6 +125,18 @@ body {
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
   line-height: 1.6;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection {
+  background-color: var(--brand-teal-bright);
+  color: var(--brand-navy);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: 4px;
 }
 
 body.appear {
@@ -118,6 +177,17 @@ h3 { font-size: var(--heading-font-size-l); }
 h4 { font-size: var(--heading-font-size-m); }
 h5 { font-size: var(--heading-font-size-s); }
 h6 { font-size: var(--heading-font-size-xs); }
+
+/* short accent bar under section headings */
+main h2::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background: var(--accent-gradient);
+}
 
 p,
 dl,
@@ -199,18 +269,18 @@ button.button:disabled {
 
 a.button.primary,
 button.button.primary {
-  border-color: var(--text-color);
-  background-color: var(--text-color);
-  color: var(--background-color);
+  border-color: var(--button-color);
+  background-color: var(--button-color);
+  color: var(--button-text-color);
 }
 
 a.button.primary:hover,
 a.button.primary:focus-visible,
 button.button.primary:hover,
 button.button.primary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--dark-color);
-  color: var(--light-color);
+  border-color: var(--button-hover-color);
+  background-color: var(--button-hover-color);
+  color: var(--button-text-color);
 }
 
 a.button.primary[aria-disabled="true"],
@@ -316,10 +386,31 @@ main > .section:first-of-type {
   }
 }
 
-/* section metadata */
+/* section metadata: Style = light | highlight | dark | accent */
 main .section.light,
-main .section.highlight {
+main .section.highlight,
+main .section.dark,
+main .section.accent {
   background-color: var(--light-color);
   margin: 0;
   padding: 40px 0;
+}
+
+/* flipping color-scheme re-resolves every light-dark() token inside */
+main .section.dark,
+main .section.accent {
+  color-scheme: dark;
+  color: var(--text-color);
+}
+
+main .section.dark {
+  background-color: var(--brand-navy);
+}
+
+main .section.accent {
+  background-image: var(--brand-gradient);
+}
+
+main .section.accent h2::after {
+  background: var(--brand-coral);
 }

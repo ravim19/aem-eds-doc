@@ -1,6 +1,7 @@
 /* header and nav layout */
 header .nav-wrapper {
   background-color: var(--background-color);
+  border-bottom: 1px solid var(--border-color);
   width: 100%;
   z-index: 2;
   position: fixed;
@@ -137,10 +138,11 @@ header nav[aria-expanded='true'] .nav-hamburger-icon::after {
 /* brand */
 header .nav-brand {
   grid-area: brand;
-  flex-basis: 128px;
+  flex: 0 0 auto;
   font-size: var(--heading-font-size-s);
   font-weight: 700;
   line-height: 1;
+  white-space: nowrap;
 }
 
 header nav .nav-brand img {
@@ -270,4 +272,48 @@ header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
 /* tools */
 header nav .nav-tools {
   grid-area: tools;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* theme toggle */
+header nav .nav-theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-color);
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.3s ease;
+}
+
+header nav .nav-theme-toggle:hover {
+  border-color: var(--link-color);
+  transform: rotate(20deg);
+}
+
+header nav .nav-theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* show the icon of the theme you'd switch to */
+header nav .nav-theme-toggle .icon-sun,
+header nav .nav-theme-toggle[aria-pressed='true'] .icon-moon {
+  display: none;
+}
+
+header nav .nav-theme-toggle[aria-pressed='true'] .icon-sun {
+  display: block;
 }
