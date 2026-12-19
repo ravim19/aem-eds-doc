@@ -390,7 +390,7 @@ main > .section:first-of-type .default-content-wrapper {
 
 main > .section:first-of-type .default-content-wrapper > p:first-child:has(> picture) {
   float: left;
-  margin: 0 20px 12px 0;
+  margin: 5px 20px 12px 0;
 }
 
 main > .section:first-of-type .default-content-wrapper > p:first-child > picture img {
@@ -398,13 +398,13 @@ main > .section:first-of-type .default-content-wrapper > p:first-child > picture
   width: 120px;
   height: 120px;
   object-fit: cover;
-  object-position: top;
+  object-position: 50% 15%;
   border-radius: 16px;
 }
 
 @media (width >= 600px) {
   main > .section:first-of-type .default-content-wrapper > p:first-child:has(> picture) {
-    margin: 0 32px 16px 0;
+    margin: 5px 32px 16px 0;
   }
 
   main > .section:first-of-type .default-content-wrapper > p:first-child > picture img {
