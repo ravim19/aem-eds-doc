@@ -380,6 +380,16 @@ main > .section:first-of-type {
   margin-top: 0;
 }
 
+/* profile photo: a picture leading the first section renders as a round avatar */
+main > .section:first-of-type .default-content-wrapper > p:first-child > picture img {
+  display: block;
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 50%;
+}
+
 @media (width >= 900px) {
   main > .section > div {
     padding: 0 32px;
