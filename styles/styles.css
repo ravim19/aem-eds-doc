@@ -400,6 +400,10 @@ main > .section:first-of-type .default-content-wrapper > p:first-child:has(> pic
   font-size: var(--heading-font-size-xl);
 }
 
+main > .section:first-of-type .default-content-wrapper > p:first-child:has(> picture) + h1 ~ * {
+  clear: left;
+}
+
 main > .section:first-of-type .default-content-wrapper > p:first-child > picture img {
   display: block;
   width: 120px;
