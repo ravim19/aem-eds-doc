@@ -163,6 +163,21 @@ function removeLeadingBreaks(main) {
 }
 
 /**
+ * Lets links that display a URL wrap after a "/" rather than mid-word on narrow screens.
+ * @param {Element} main The container element
+ */
+function addUrlBreaks(main) {
+  main.querySelectorAll('a').forEach((a) => {
+    const text = a.textContent;
+    if (a.children.length || /\s/.test(text.trim()) || !text.includes('/')) return;
+    const parts = text.split('/');
+    a.replaceChildren(...parts.flatMap((part, i) => (i < parts.length - 1
+      ? [`${part}/`, document.createElement('wbr')]
+      : [part])));
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -170,6 +185,7 @@ function removeLeadingBreaks(main) {
 export function decorateMain(main) {
   removeLeadingBreaks(main);
   decorateIcons(main);
+  addUrlBreaks(main);
   buildAutoBlocks(main);
   decorateSections(main);
   decorateBlocks(main);
