@@ -410,7 +410,7 @@ main > .section:first-of-type .default-content-wrapper > p:first-child > picture
     justify-content: space-between;
     gap: 12px;
     box-sizing: content-box;
-    min-height: 200px;
+    min-height: 230px;
     padding-top: 15px;
   }
 
@@ -421,12 +421,12 @@ main > .section:first-of-type .default-content-wrapper > p:first-child > picture
   }
 
   main > .section:first-of-type .default-content-wrapper:has(> p:first-child > picture) > :not(:first-child) {
-    margin: 0 0 0 232px;
+    margin: 0 0 0 262px;
   }
 
   main > .section:first-of-type .default-content-wrapper > p:first-child > picture img {
-    width: 200px;
-    height: 200px;
+    width: 230px;
+    height: 230px;
   }
 }
 
