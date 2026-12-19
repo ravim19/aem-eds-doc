@@ -237,6 +237,9 @@ a:hover {
 
 /* buttons */
 p.button-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin: 12px 0;
 }
 
@@ -380,14 +383,34 @@ main > .section:first-of-type {
   margin-top: 0;
 }
 
-/* profile photo: a picture leading the first section renders as a round avatar */
+/* profile photo: a picture leading the first section floats left, text wraps beside it */
+main > .section:first-of-type .default-content-wrapper {
+  display: flow-root;
+}
+
+main > .section:first-of-type .default-content-wrapper > p:first-child:has(> picture) {
+  float: left;
+  margin: 0 20px 12px 0;
+}
+
 main > .section:first-of-type .default-content-wrapper > p:first-child > picture img {
   display: block;
-  width: 200px;
-  height: 200px;
+  width: 120px;
+  height: 120px;
   object-fit: cover;
   object-position: top;
-  border-radius: 50%;
+  border-radius: 16px;
+}
+
+@media (width >= 600px) {
+  main > .section:first-of-type .default-content-wrapper > p:first-child:has(> picture) {
+    margin: 0 32px 16px 0;
+  }
+
+  main > .section:first-of-type .default-content-wrapper > p:first-child > picture img {
+    width: 200px;
+    height: 200px;
+  }
 }
 
 @media (width >= 900px) {

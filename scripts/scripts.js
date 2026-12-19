@@ -114,8 +114,9 @@ function decorateButtons(main) {
     const p = a.closest('p');
     const text = a.textContent.trim();
 
-    // quick structural checks
-    if (a.querySelector('img') || p.textContent.trim() !== text) return;
+    // quick structural checks: the paragraph holds only links (one or a row of them)
+    const linksText = [...p.querySelectorAll('a')].map((l) => l.textContent).join('');
+    if (a.querySelector('img') || p.textContent.replace(/\s/g, '') !== linksText.replace(/\s/g, '')) return;
 
     // skip URL display links
     try {
