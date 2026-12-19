@@ -103,6 +103,13 @@ export default async function decorate(block) {
   nav.id = 'nav';
   while (fragment.firstElementChild) nav.append(fragment.firstElementChild);
 
+  // a nav doc that leads with the link list has no brand section: add an empty one
+  if (nav.firstElementChild?.querySelector(':scope .default-content-wrapper > ul')) {
+    const brand = document.createElement('div');
+    brand.className = 'section';
+    nav.prepend(brand);
+  }
+
   const classes = ['brand', 'sections', 'tools'];
   classes.forEach((c, i) => {
     const section = nav.children[i];
@@ -113,7 +120,8 @@ export default async function decorate(block) {
   const brandLink = navBrand.querySelector('.button');
   if (brandLink) {
     brandLink.className = '';
-    brandLink.closest('.button-container').className = '';
+    const wrapper = brandLink.closest('.button-wrapper');
+    if (wrapper) wrapper.className = '';
   }
 
   const navSections = nav.querySelector('.nav-sections');
