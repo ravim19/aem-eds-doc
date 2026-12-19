@@ -1,0 +1,112 @@
+.timeline > ol {
+  --timeline-line: #dadada;
+  --timeline-dot: var(--link-color);
+
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 28px;
+  position: relative;
+}
+
+.timeline > ol::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 6px;
+  width: 2px;
+  background: var(--timeline-line);
+}
+
+.timeline .timeline-entry {
+  position: relative;
+  padding-bottom: 40px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.timeline .timeline-entry.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.timeline .timeline-entry:last-child {
+  padding-bottom: 0;
+}
+
+.timeline .timeline-entry::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: -28px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--background-color);
+  border: 3px solid var(--timeline-dot);
+  box-sizing: border-box;
+}
+
+.timeline .timeline-date {
+  margin: 0 0 4px;
+  font-size: var(--body-font-size-xs);
+  font-weight: 600;
+  color: var(--dark-color);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.timeline .timeline-body > :first-child {
+  margin-top: 0;
+}
+
+.timeline .timeline-body .timeline-title {
+  margin: 0 0 4px;
+  font-size: var(--heading-font-size-s);
+}
+
+.timeline .timeline-body .timeline-company {
+  margin: 0 0 8px;
+  color: var(--dark-color);
+  font-style: italic;
+}
+
+.timeline .timeline-body p,
+.timeline .timeline-body ul {
+  margin: 8px 0;
+  font-size: var(--body-font-size-s);
+}
+
+.timeline .timeline-body ul {
+  padding-left: 20px;
+}
+
+@media (width >= 900px) {
+  .timeline > ol {
+    padding-left: 0;
+  }
+
+  .timeline > ol::before {
+    left: 206px;
+  }
+
+  .timeline .timeline-entry {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 0 52px;
+  }
+
+  .timeline .timeline-entry::before {
+    left: 200px;
+  }
+
+  .timeline .timeline-date {
+    text-align: right;
+    margin-top: 4px;
+  }
+
+  .timeline .timeline-body {
+    grid-column: 2;
+  }
+}
