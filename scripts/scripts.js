@@ -145,11 +145,30 @@ function decorateButtons(main) {
 }
 
 /**
+ * Removes stray soft line breaks (Shift+Enter in the doc) leading a heading or paragraph.
+ * @param {Element} main The container element
+ */
+function removeLeadingBreaks(main) {
+  main.querySelectorAll('h1, h2, h3, h4, h5, h6, p').forEach((el) => {
+    let first = el.firstChild;
+    while (first && first.nodeType === Node.TEXT_NODE && !first.textContent.trim()) {
+      first = first.nextSibling;
+    }
+    while (first?.nodeName === 'BR') {
+      const next = first.nextSibling;
+      first.remove();
+      first = next;
+    }
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
 // eslint-disable-next-line import/prefer-default-export
 export function decorateMain(main) {
+  removeLeadingBreaks(main);
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
