@@ -390,7 +390,7 @@ main > .section:first-of-type .default-content-wrapper {
 
 main > .section:first-of-type .default-content-wrapper > p:first-child:has(> picture) {
   float: left;
-  margin: 5px 20px 12px 0;
+  margin: 15px 20px 12px 0;
 }
 
 main > .section:first-of-type .default-content-wrapper > p:first-child > picture img {
@@ -402,9 +402,26 @@ main > .section:first-of-type .default-content-wrapper > p:first-child > picture
   border-radius: 16px;
 }
 
+/* wider screens: photo pinned left, text column as tall as the photo with CTAs on its bottom edge */
 @media (width >= 600px) {
+  main > .section:first-of-type .default-content-wrapper:has(> p:first-child > picture) {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    box-sizing: content-box;
+    min-height: 200px;
+    padding-top: 15px;
+  }
+
   main > .section:first-of-type .default-content-wrapper > p:first-child:has(> picture) {
-    margin: 5px 32px 16px 0;
+    position: absolute;
+    float: none;
+    margin: 0;
+  }
+
+  main > .section:first-of-type .default-content-wrapper:has(> p:first-child > picture) > :not(:first-child) {
+    margin: 0 0 0 232px;
   }
 
   main > .section:first-of-type .default-content-wrapper > p:first-child > picture img {
