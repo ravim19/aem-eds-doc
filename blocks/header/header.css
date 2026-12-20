@@ -223,6 +223,78 @@ header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
   display: none;
 }
 
+header nav .nav-sections a[aria-current='page'] {
+  color: var(--link-color);
+}
+
+/* mobile menu: large full-width rows with dividers, chevrons and a staggered entrance */
+@media (width < 900px) {
+  header nav[aria-expanded='true'] .nav-sections .default-content-wrapper > ul {
+    margin: 8px 0 24px;
+    border-top: 1px solid var(--border-color);
+  }
+
+  header nav[aria-expanded='true'] .nav-sections .default-content-wrapper > ul > li {
+    border-bottom: 1px solid var(--border-color);
+    animation: nav-item-in 0.35s ease both;
+  }
+
+  header nav[aria-expanded='true'] .nav-sections .default-content-wrapper > ul > li:nth-child(2) { animation-delay: 0.05s; }
+  header nav[aria-expanded='true'] .nav-sections .default-content-wrapper > ul > li:nth-child(3) { animation-delay: 0.1s; }
+  header nav[aria-expanded='true'] .nav-sections .default-content-wrapper > ul > li:nth-child(4) { animation-delay: 0.15s; }
+  header nav[aria-expanded='true'] .nav-sections .default-content-wrapper > ul > li:nth-child(n + 5) { animation-delay: 0.2s; }
+
+  header nav[aria-expanded='true'] .nav-sections .default-content-wrapper > ul > li > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 4px;
+    font-family: var(--heading-font-family);
+    font-size: var(--heading-font-size-l);
+    font-weight: 700;
+    line-height: 1;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+  }
+
+  header nav[aria-expanded='true'] .nav-sections .default-content-wrapper > ul > li > a::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border: solid var(--link-color);
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
+  }
+
+  header nav[aria-expanded='true'] .nav-sections .default-content-wrapper > ul > li > a:hover,
+  header nav[aria-expanded='true'] .nav-sections .default-content-wrapper > ul > li > a:focus-visible {
+    padding-left: 12px;
+    color: var(--link-color);
+  }
+
+  header nav[aria-expanded='true'] .nav-sections .default-content-wrapper > ul > li > a[aria-current='page'] {
+    box-shadow: inset 4px 0 0 var(--link-color);
+    padding-left: 16px;
+  }
+}
+
+@keyframes nav-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header nav .nav-sections .default-content-wrapper > ul > li {
+    animation: none !important;
+  }
+}
+
 @media (width >= 900px) {
   header nav .nav-sections {
     display: block;
